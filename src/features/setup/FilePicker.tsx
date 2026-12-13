@@ -1,13 +1,7 @@
 import type { LoadResult } from '../../domain/table.ts'
-import { decodeText } from './decodeText.ts'
-import { hashFile } from './hashFile.ts'
+import { loadFile, type LoadedFile } from './loadFile.ts'
 
 const MAX_ERRORS_SHOWN = 50
-
-export interface LoadedFile<T> extends LoadResult<T> {
-  fileName: string
-  hash: string | null
-}
 
 interface Props<T> {
   label: string
@@ -26,8 +20,7 @@ export function FilePicker<T>({ label, example, summary, load, file, onLoad }: P
     input.value = ''
     onLoad(null)
     try {
-      const bytes = await selected.arrayBuffer()
-      onLoad({ fileName: selected.name, hash: await hashFile(bytes), ...load(decodeText(bytes)) })
+      onLoad(await loadFile(selected.name, await selected.arrayBuffer(), load))
     } catch {
       onLoad({ fileName: selected.name, hash: null, items: [], errors: [{ line: 0, message: 'No se pudo leer el archivo' }] })
     }

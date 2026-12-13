@@ -66,3 +66,7 @@ fieldset.picker {
   gap: 0.5rem;
   margin: 0.75rem 0.75rem 0 0;
 }
+
+.examples {
+  text-align: center;
+}

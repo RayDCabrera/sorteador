@@ -3,7 +3,9 @@ import { loadParticipants, type Participant } from '../../domain/participants.ts
 import { loadPrizes, type Prize } from '../../domain/prizes.ts'
 import type { Source } from '../../domain/session.ts'
 import { ActionButton } from '../../shared/components/ActionButton.tsx'
-import { FilePicker, type LoadedFile } from './FilePicker.tsx'
+import { loadExamples } from './exampleData.ts'
+import { FilePicker } from './FilePicker.tsx'
+import type { LoadedFile } from './loadFile.ts'
 import './setup.css'
 
 interface Props {
@@ -19,8 +21,19 @@ export function SetupScreen({ onStart }: Props) {
   const ready = participants?.errors.length === 0 && prizes?.errors.length === 0
   const extraPrizes = ready ? prizes.items.length - participants.items.length : 0
 
+  async function fillExamples() {
+    const examples = await loadExamples()
+    setParticipants(examples.participants)
+    setPrizes(examples.prizes)
+  }
+
   return (
     <section className="setup">
+      <p className="examples">
+        <button type="button" onClick={() => void fillExamples()}>
+          Probar con datos de ejemplo
+        </button>
+      </p>
       <FilePicker
         label="Participantes"
         example="numero,nombre,cupones"
