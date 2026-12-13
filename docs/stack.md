@@ -8,6 +8,8 @@ Ver los requisitos en [specs.md](specs.md).
 | Lenguaje | TypeScript | Detecta errores de tipos antes de ejecutar |
 | Interfaz | React | Muy pedido en ofertas de trabajo; las dos pantallas comparten componentes |
 | Herramienta de build | Vite | |
+| Tests | Vitest | Se integra con Vite |
+| Revisión de código | Oxlint | Viene con la plantilla de Vite |
 | Sincronización entre pantallas | `BroadcastChannel` | Comunica ventanas del mismo navegador sin servidor |
 | Imágenes personalizadas | IndexedDB | `localStorage` se llena rápido con archivos; las imágenes no salen del navegador |
 | Azar | `crypto.getRandomValues` | Fuente criptográficamente segura |
@@ -15,12 +17,13 @@ Ver los requisitos en [specs.md](specs.md).
 
 ## Organización
 
+Ver [estructura.md](estructura.md).
+
 - La lógica del sorteo y la validación de archivos van en TypeScript puro, separadas de React.
 - Esa lógica tiene tests.
 
 ## Por definir
 
-- Herramienta de tests.
 - Librería para leer CSV.
 - Librerías para exportar a Excel y PDF.
 - Dónde se guardan el avance del sorteo, el título y el modo en el navegador.

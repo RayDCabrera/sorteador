@@ -12,8 +12,8 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 ## Etapa 0: Base
 
-- [ ] H01. Como desarrollador, quiero el proyecto creado con Vite, React y TypeScript, para empezar a construir.
-- [ ] H02. Como desarrollador, quiero una herramienta de tests funcionando, para comprobar la lógica.
+- [x] H01. Como desarrollador, quiero el proyecto creado con Vite, React y TypeScript, para empezar a construir.
+- [x] H02. Como desarrollador, quiero una herramienta de tests funcionando, para comprobar la lógica.
 
 ## Etapa 1: Lógica
 
