@@ -32,7 +32,7 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 ## Etapa 3: Tragamonedas
 
-- [ ] H12. Como público, quiero ver la animación de tragamonedas con el número completo del ganador.
+- [x] H12. Como público, quiero ver la animación de tragamonedas con el número completo del ganador.
 - [x] H13. Como operador, quiero que un doble clic no sortee dos veces.
 
 ## Etapa 4: Dos pantallas

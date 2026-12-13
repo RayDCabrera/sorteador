@@ -1,3 +1,8 @@
+.draw {
+  /* Un doble clic en los botones no debe dejar texto seleccionado. */
+  user-select: none;
+}
+
 .menu {
   position: absolute;
   top: 1rem;
@@ -18,12 +23,58 @@
   margin: 1.5rem 0;
 }
 
-.slot {
+.reel {
+  --reel-height: 6rem;
   width: 4rem;
-  padding: 1.5rem 0;
+  height: var(--reel-height);
+  overflow: hidden;
   border: 0.25rem solid #333;
   border-radius: 0.5rem;
+  box-sizing: content-box;
   font-size: 3rem;
+}
+
+.reel-strip {
+  display: block;
+  animation: reel-roll 0.6s linear infinite;
+}
+
+.reel-symbol {
+  display: block;
+  height: var(--reel-height);
+  line-height: var(--reel-height);
+}
+
+.reel-landed {
+  animation: reel-land 0.3s ease-out;
+}
+
+@keyframes reel-roll {
+  from {
+    transform: translateY(calc(var(--reel-height) * -10));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes reel-land {
+  from {
+    transform: translateY(-100%);
+  }
+  70% {
+    transform: translateY(8%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip,
+  .reel-landed {
+    animation: none;
+  }
 }
 
 .announcement {
