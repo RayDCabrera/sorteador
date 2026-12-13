@@ -5,7 +5,6 @@ fieldset.picker {
   text-align: left;
 }
 
-.setup h2,
 .setup > .action {
   display: block;
   margin-inline: auto;
@@ -35,4 +34,28 @@ fieldset.picker {
   width: 100%;
   font-size: 1.1rem;
   padding: 0.4rem;
+}
+
+.image-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 0.5rem;
+}
+
+.thumbnail {
+  width: 4.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.thumbnail img {
+  max-width: 100%;
+  max-height: 3.5rem;
+}
+
+.image-row label {
+  display: grid;
+  gap: 0.25rem;
 }

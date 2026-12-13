@@ -44,7 +44,9 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 ## Etapa 5: Personalización
 
 - [x] H17. Como operador, quiero editar el título, para usar la app en cualquier sorteo.
-- [ ] H18. Como operador, quiero cambiar o quitar las imágenes de los costados.
+- [x] H18. Como operador, quiero cambiar o quitar las imágenes de los costados.
+- [x] H24. Como operador, quiero poner mi logo arriba del título, o no poner ninguno.
+- [x] H25. Como operador, quiero elegir el tamaño del logo y que salga en el PDF.
 
 ## Etapa 6: Resultados
 

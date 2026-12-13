@@ -35,10 +35,12 @@ En este modo, la pantalla del público muestra un aviso visual cuando el operado
 Permite reutilizar la aplicación para cualquier tipo de sorteo.
 
 - Arriba de todo va un título, que por defecto dice "Sorteador" y se puede editar.
+- Se puede poner un logo arriba del título, o ninguno. Por defecto no hay logo.
+- El logo puede ser pequeño, mediano o grande, y aparece también en el PDF.
 - Hay una imagen a cada costado del tragamonedas. Cada una se puede cambiar o quitar por separado.
 - Las imágenes pueden ser PNG o JPG.
 - La aplicación trae imágenes propias por defecto.
-- El título y las imágenes se conservan al recargar y se ven en las dos pantallas.
+- El título, el logo y las imágenes se conservan al recargar y se ven en las dos pantallas.
 
 ## 3. Flujo principal
 
@@ -108,7 +110,7 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 
 - Tabla de ganadores en pantalla: orden, número, nombre y premio.
 - Descarga directa en PDF y en Excel.
-- El PDF, para imprimir y firmar, lleva el título del sorteo, la tabla de ganadores, el inicio, el fin y las líneas de firma del responsable y de un testigo.
+- El PDF, para imprimir y firmar, lleva el logo (si hay), el título del sorteo, la tabla de ganadores, el inicio, el fin y las líneas de firma del responsable y de un testigo.
 - El Excel incluye además los totales y la huella del archivo de participantes.
 
 ### Seguridad y privacidad

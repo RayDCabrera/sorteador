@@ -1,0 +1,50 @@
+/* Los dos costados miden lo mismo para que el centro no se corra si falta una imagen. */
+.flanked {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.side img {
+  max-width: min(100%, 14rem);
+  max-height: 9rem;
+}
+
+.side:first-child {
+  text-align: right;
+}
+
+.side:last-child {
+  text-align: left;
+}
+
+@media (max-width: 800px) {
+  .flanked {
+    display: block;
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+.logo {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  /* Si la imagen no entra a lo ancho, se achica sin deformarse. */
+  object-fit: contain;
+}
+
+.logo-small {
+  height: 4rem;
+}
+
+.logo-medium {
+  height: 6rem;
+}
+
+.logo-large {
+  height: 9rem;
+}

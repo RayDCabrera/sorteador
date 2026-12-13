@@ -1,3 +1,6 @@
+import { Flanked } from '../../shared/images/Flanked.tsx'
+import { Heading } from '../../shared/images/Heading.tsx'
+import { useImageUrls } from '../../shared/images/useImageUrls.ts'
 import { WinnersTable } from '../../shared/components/WinnersTable.tsx'
 import { Stage } from '../../shared/stage/Stage.tsx'
 import { useReveal } from '../../shared/stage/useReveal.ts'
@@ -5,7 +8,8 @@ import { usePublicView } from './usePublicView.ts'
 import './public-screen.css'
 
 export function PublicScreen() {
-  const { view, title } = usePublicView()
+  const { view, title, logoSize, images } = usePublicView()
+  const urls = useImageUrls(images)
   const stage = view.phase === 'waiting' || view.phase === 'finished' ? undefined : view
   const { revealing, stopped } = useReveal(stage?.phase, stage?.length ?? 0)
   // Aviso de qué botón se acaba de presionar en la pantalla del operador.
@@ -13,8 +17,12 @@ export function PublicScreen() {
 
   return (
     <main className="public">
-      <h1>{title}</h1>
-      {view.phase === 'waiting' && <p>El sorteo está por comenzar.</p>}
+      <Heading logo={urls.logo} logoSize={logoSize} title={title} />
+      {view.phase === 'waiting' && (
+        <Flanked images={urls}>
+          <p>El sorteo está por comenzar.</p>
+        </Flanked>
+      )}
       {view.phase === 'finished' && (
         <>
           <h2>Sorteo finalizado</h2>
@@ -23,7 +31,7 @@ export function PublicScreen() {
         </>
       )}
       {stage && (
-        <Stage view={stage} revealing={revealing} stopped={stopped}>
+        <Stage view={stage} images={urls} revealing={revealing} stopped={stopped}>
           {pressed && (
             <p className="pressed-area">
               <span className="pressed" key={pressed}>

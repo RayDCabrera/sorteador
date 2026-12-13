@@ -1,11 +1,18 @@
 import { REPORT_COLUMNS, reportPeriod, reportRows } from '../../domain/report.ts'
 import type { Session } from '../../domain/session.ts'
+import { LOGO_SIZES, type LogoSize } from '../../shared/images/logoSize.ts'
 
 const MARGIN = 15
 /** Alto que ocupan juntos el inicio, el fin y las líneas de firma, en milímetros. */
 const CLOSING_HEIGHT = 45
 
-export async function downloadPdf({ draw, record }: Session, title: string) {
+interface Header {
+  title: string
+  logo: Blob | null
+  logoSize: LogoSize
+}
+
+export async function downloadPdf({ draw, record }: Session, { title, logo, logoSize }: Header) {
   // Las librerías se cargan recién cuando hacen falta.
   const [{ jsPDF }, { autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')])
 
@@ -13,15 +20,27 @@ export async function downloadPdf({ draw, record }: Session, title: string) {
   const width = pdf.internal.pageSize.getWidth()
   const height = pdf.internal.pageSize.getHeight()
 
+  let top = MARGIN
+  if (logo) {
+    const data = new Uint8Array(await logo.arrayBuffer())
+    const image = pdf.getImageProperties(data)
+    // Respeta las proporciones y no se sale de los márgenes.
+    const scale = Math.min(LOGO_SIZES[logoSize].mm / image.height, (width - MARGIN * 2) / image.width)
+    const logoWidth = image.width * scale
+    const logoHeight = image.height * scale
+    pdf.addImage(data, image.fileType, (width - logoWidth) / 2, top, logoWidth, logoHeight)
+    top += logoHeight + 4
+  }
+
   pdf.setFont('helvetica', 'bold').setFontSize(18)
   const titleLines: string[] = pdf.splitTextToSize(title, width - MARGIN * 2)
-  pdf.text(titleLines, width / 2, MARGIN + 5, { align: 'center' })
+  pdf.text(titleLines, width / 2, top + 5, { align: 'center' })
 
   let end = 0
   autoTable(pdf, {
     head: [[...REPORT_COLUMNS]],
     body: reportRows(draw),
-    startY: MARGIN + 8 + titleLines.length * 8,
+    startY: top + 8 + titleLines.length * 8,
     margin: MARGIN,
     theme: 'grid',
     rowPageBreak: 'avoid',

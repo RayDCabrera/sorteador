@@ -3,6 +3,23 @@
   font-size: clamp(14px, min(1.6vw, 2.5vh), 36px);
 }
 
+/* En el proyector el logo depende del alto de la ventana, para no empujar el resto. */
+.public .logo-small {
+  height: 7vh;
+}
+
+.public .logo-medium {
+  height: 10vh;
+}
+
+.public .logo-large {
+  height: 13vh;
+}
+
+.public h1 {
+  font-size: 1.6rem;
+}
+
 /* Se compacta para que el ganador y los últimos 5 entren sin desplazarse. */
 .public h1,
 .public h2,

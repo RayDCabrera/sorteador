@@ -2,6 +2,7 @@
 
 ```
 src/
+  assets/           Imágenes que vienen con la app
   app/              Arranque de la aplicación y componente principal
   domain/           Reglas en TypeScript puro: CSV, validación, sorteo y vista del público
   features/
@@ -11,6 +12,7 @@ src/
     public-screen/  Pantalla del público
   shared/
     components/     Componentes usados por varias funciones
+    images/         Logo e imágenes de los costados
     stage/          Escenario del sorteo: premio, rodillos y ganadores
     storage/        Guardado en el navegador
     sync/           Comunicación entre las dos pantallas

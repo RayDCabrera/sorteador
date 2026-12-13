@@ -21,7 +21,6 @@ export function SetupScreen({ onStart }: Props) {
 
   return (
     <section className="setup">
-      <h2>Preparar sorteo</h2>
       <FilePicker
         label="Participantes"
         example="numero,nombre,cupones"

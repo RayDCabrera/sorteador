@@ -34,3 +34,5 @@ Ninguna por ahora.
     Se imprimen para que se firmen, y también se pueden descargar en Excel.
 14. **¿Cómo se imprimen los resultados?**
     Se descarga el PDF y se imprime desde ahí. Lleva el título, la tabla de ganadores, el inicio, el fin y las líneas de firma, sin firma por ganador.
+15. **¿Se puede poner un logo?**
+    Sí, lo elige el operador y también puede no poner ninguno. La app no trae logo propio.
