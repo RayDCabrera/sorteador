@@ -25,3 +25,10 @@ dist-ssr
 
 # Notas de trabajo: quedan solo en la computadora
 docs/
+
+# Claves y configuración local
+.env
+.env.*
+
+# Vercel
+.vercel
