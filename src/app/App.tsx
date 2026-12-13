@@ -1,13 +1,26 @@
+import { useMemo, useState } from 'react'
+import { toPublicView } from '../domain/publicView.ts'
 import { next, spin, startSession, stop, type Session } from '../domain/session.ts'
 import { DrawScreen } from '../features/draw/DrawScreen.tsx'
 import { ResultsScreen } from '../features/results/ResultsScreen.tsx'
+import { ModePicker } from '../features/setup/ModePicker.tsx'
 import { SetupScreen } from '../features/setup/SetupScreen.tsx'
+import { PublicScreenButton } from '../shared/components/PublicScreenButton.tsx'
+import { loadMode, saveMode, type Mode } from '../shared/storage/savedMode.ts'
+import { usePublishView } from './usePublishView.ts'
 import { useSession } from './useSession.ts'
 
 export function App() {
   const { session, update, saveFailed } = useSession()
+  const [mode, setMode] = useState(loadMode)
+  usePublishView(useMemo(() => toPublicView(session), [session]))
+
   const step = (change: (session: Session) => Session) => () => update((s) => s && change(s))
   const reset = () => update(() => null)
+  const changeMode = (value: Mode) => {
+    saveMode(value)
+    setMode(value)
+  }
 
   return (
     <main>
@@ -18,13 +31,19 @@ export function App() {
         </p>
       )}
 
+      {session === null && <ModePicker mode={mode} onChange={changeMode} />}
+      {mode === 'dual' && <PublicScreenButton />}
+      {mode === 'dual' && session && session.phase !== 'finished' && (
+        <p className="operator">Operador · Quedan {session.draw.remaining.length} participantes</p>
+      )}
+
       {session === null ? (
         <SetupScreen onStart={(participants, prizes) => update(() => startSession(participants, prizes))} />
       ) : session.phase === 'finished' ? (
         <ResultsScreen draw={session.draw} onReset={reset} />
       ) : (
         <DrawScreen
-          session={session}
+          session={{ ...session, phase: session.phase }}
           onSpin={step(spin)}
           onStop={step(stop)}
           onNext={step(next)}

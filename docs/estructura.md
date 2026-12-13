@@ -3,7 +3,7 @@
 ```
 src/
   app/              Arranque de la aplicación y componente principal
-  domain/           Reglas en TypeScript puro: CSV, validación, sorteo
+  domain/           Reglas en TypeScript puro: CSV, validación, sorteo y vista del público
   features/
     setup/          Preparación: modo, título, imágenes y archivos
     draw/           Sorteo y tragamonedas
@@ -11,7 +11,9 @@ src/
     public-screen/  Pantalla del público
   shared/
     components/     Componentes usados por varias funciones
+    stage/          Escenario del sorteo: premio, rodillos y ganadores
     storage/        Guardado en el navegador
+    sync/           Comunicación entre las dos pantallas
   styles/           Estilos globales
 ```
 

@@ -1,0 +1,44 @@
+import type { ReactNode } from 'react'
+import { LAST_WINNERS_SHOWN, type StageView } from '../../domain/publicView.ts'
+import { WinnersTable } from '../components/WinnersTable.tsx'
+import { SlotDisplay } from './SlotDisplay.tsx'
+import './stage.css'
+
+interface Props {
+  view: StageView
+  revealing: boolean
+  stopped: number | null
+  /** Botones o avisos, debajo del anuncio. */
+  children?: ReactNode
+}
+
+export function Stage({ view, revealing, stopped, children }: Props) {
+  const { phase, position, total, prize, length, winner, recent } = view
+  const announced = revealing ? recent.slice(0, -1) : recent
+  const rows = announced.slice(-LAST_WINNERS_SHOWN).reverse()
+
+  return (
+    <>
+      <h2>
+        Premio {position} de {total}: {prize}
+      </h2>
+
+      <SlotDisplay length={length} number={winner?.number} stopped={stopped} />
+
+      <p className="announcement" aria-live="polite">
+        {winner && !revealing && `Ganador: ${winner.name}`}
+        {phase === 'spinning' && 'Sorteando…'}
+        {revealing && 'Deteniendo…'}
+      </p>
+
+      {children}
+
+      {rows.length > 0 && (
+        <>
+          <h3>Últimos ganadores</h3>
+          <WinnersTable winners={rows} />
+        </>
+      )}
+    </>
+  )
+}

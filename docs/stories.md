@@ -37,9 +37,9 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 ## Etapa 4: Dos pantallas
 
-- [ ] H14. Como operador, quiero elegir el modo de dos pantallas y abrir la del público.
-- [ ] H15. Como público, quiero ver un aviso cuando el operador hace clic, para confiar en el sorteo.
-- [ ] H16. Como operador, quiero que la pantalla del público recupere el estado si se cierra o se recarga.
+- [x] H14. Como operador, quiero elegir el modo de dos pantallas y abrir la del público.
+- [x] H15. Como público, quiero ver un aviso cuando el operador hace clic, para confiar en el sorteo.
+- [x] H16. Como operador, quiero que la pantalla del público recupere el estado si se cierra o se recarga.
 
 ## Etapa 5: Personalización
 

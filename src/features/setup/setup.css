@@ -1,6 +1,7 @@
-.setup {
+.setup,
+fieldset.picker {
   max-width: 40rem;
-  margin: 0 auto;
+  margin-inline: auto;
   text-align: left;
 }
 
@@ -24,4 +25,8 @@
   max-height: 12rem;
   overflow-y: auto;
   color: #a40000;
+}
+
+.mode {
+  margin-right: 1.5rem;
 }
