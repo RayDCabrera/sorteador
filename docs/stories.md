@@ -47,6 +47,8 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 - [x] H18. Como operador, quiero cambiar o quitar las imágenes de los costados.
 - [x] H24. Como operador, quiero poner mi logo arriba del título, o no poner ninguno.
 - [x] H25. Como operador, quiero elegir el tamaño del logo y que salga en el PDF.
+- [x] H26. Como operador, quiero elegir el color del título.
+- [x] H27. Como autor, quiero que mi nombre aparezca al pie de "Preparar sorteo".
 
 ## Etapa 6: Resultados
 

@@ -1,18 +1,17 @@
 import { REPORT_COLUMNS, reportPeriod, reportRows } from '../../domain/report.ts'
 import type { Session } from '../../domain/session.ts'
-import { LOGO_SIZES, type LogoSize } from '../../shared/images/logoSize.ts'
+import type { Branding } from '../../shared/branding.ts'
+import { LOGO_SIZES } from '../../shared/images/logoSize.ts'
 
 const MARGIN = 15
 /** Alto que ocupan juntos el inicio, el fin y las líneas de firma, en milímetros. */
 const CLOSING_HEIGHT = 45
 
-interface Header {
-  title: string
+interface Header extends Branding {
   logo: Blob | null
-  logoSize: LogoSize
 }
 
-export async function downloadPdf({ draw, record }: Session, { title, logo, logoSize }: Header) {
+export async function downloadPdf({ draw, record }: Session, { title, titleColor, logo, logoSize }: Header) {
   // Las librerías se cargan recién cuando hacen falta.
   const [{ jsPDF }, { autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')])
 
@@ -34,7 +33,8 @@ export async function downloadPdf({ draw, record }: Session, { title, logo, logo
 
   pdf.setFont('helvetica', 'bold').setFontSize(18)
   const titleLines: string[] = pdf.splitTextToSize(title, width - MARGIN * 2)
-  pdf.text(titleLines, width / 2, top + 5, { align: 'center' })
+  pdf.setTextColor(titleColor).text(titleLines, width / 2, top + 5, { align: 'center' })
+  pdf.setTextColor(0)
 
   let end = 0
   autoTable(pdf, {

@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import type { Session } from '../../domain/session.ts'
-import type { LogoSize } from '../../shared/images/logoSize.ts'
+import type { Branding } from '../../shared/branding.ts'
 import { WinnersTable } from '../../shared/components/WinnersTable.tsx'
 import { downloadExcel } from './exportExcel.ts'
 import { downloadPdf } from './exportPdf.ts'
 
 interface Props {
   session: Session
-  title: string
+  branding: Branding
   logo: Blob | null
-  logoSize: LogoSize
   onReset: () => void
 }
 
-export function ResultsScreen({ session, title, logo, logoSize, onReset }: Props) {
+export function ResultsScreen({ session, branding, logo, onReset }: Props) {
   const { draw } = session
   const [failed, setFailed] = useState<string | null>(null)
 
@@ -31,7 +30,7 @@ export function ResultsScreen({ session, title, logo, logoSize, onReset }: Props
       <h2>Sorteo finalizado</h2>
       {draw.prizes.length > 0 && <p>Premios sin sortear: {draw.prizes.length}</p>}
 
-      <button type="button" className="action" onClick={() => void download('PDF', () => downloadPdf(session, { title, logo, logoSize }))}>
+      <button type="button" className="action" onClick={() => void download('PDF', () => downloadPdf(session, { ...branding, logo }))}>
         Descargar PDF
       </button>
       <button type="button" className="action" onClick={() => void download('Excel', () => downloadExcel(session))}>

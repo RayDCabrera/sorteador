@@ -34,7 +34,7 @@ En este modo, la pantalla del público muestra un aviso visual cuando el operado
 
 Permite reutilizar la aplicación para cualquier tipo de sorteo.
 
-- Arriba de todo va un título, que por defecto dice "Sorteador" y se puede editar.
+- Arriba de todo va un título, que por defecto dice "Sorteador" y se puede editar. También se puede elegir su color, que se aplica en las pantallas y en el PDF.
 - Se puede poner un logo arriba del título, o ninguno. Por defecto no hay logo.
 - El logo puede ser pequeño, mediano o grande, y aparece también en el PDF.
 - Hay una imagen a cada costado del tragamonedas. Cada una se puede cambiar o quitar por separado.
@@ -120,6 +120,7 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 - No se piden ni se muestran documentos de identidad.
 - El repositorio solo contiene datos inventados.
 - Marca propia, sin nombres ni logos de terceros.
+- La pantalla "Preparar sorteo" lleva al pie el nombre del autor. No aparece durante el sorteo, en la pantalla del público ni en el PDF.
 
 ## 7. Fuera de alcance por ahora
 

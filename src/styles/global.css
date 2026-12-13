@@ -41,3 +41,9 @@ main {
   color: #a40000;
   font-weight: bold;
 }
+
+.credit {
+  padding: 1.5rem 1rem 0.75rem;
+  color: #666;
+  font-size: 0.85rem;
+}

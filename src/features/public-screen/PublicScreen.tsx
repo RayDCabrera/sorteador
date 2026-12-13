@@ -8,7 +8,7 @@ import { usePublicView } from './usePublicView.ts'
 import './public-screen.css'
 
 export function PublicScreen() {
-  const { view, title, logoSize, images } = usePublicView()
+  const { view, branding, images } = usePublicView()
   const urls = useImageUrls(images)
   const stage = view.phase === 'waiting' || view.phase === 'finished' ? undefined : view
   const { revealing, stopped } = useReveal(stage?.phase, stage?.length ?? 0)
@@ -17,7 +17,7 @@ export function PublicScreen() {
 
   return (
     <main className="public">
-      <Heading logo={urls.logo} logoSize={logoSize} title={title} />
+      <Heading logo={urls.logo} branding={branding} />
       {view.phase === 'waiting' && (
         <Flanked images={urls}>
           <p>El sorteo está por comenzar.</p>

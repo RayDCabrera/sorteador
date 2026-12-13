@@ -1,18 +1,13 @@
-import type { LogoSize } from './logoSize.ts'
+import type { Branding } from '../branding.ts'
 import './images.css'
 
-interface Props {
-  logo: string | null
-  logoSize: LogoSize
-  title: string
-}
-
 /** Logo, si hay uno elegido, y debajo el título. */
-export function Heading({ logo, logoSize, title }: Props) {
+export function Heading({ logo, branding }: { logo: string | null; branding: Branding }) {
+  const { title, titleColor, logoSize } = branding
   return (
     <header>
       {logo && <img className={`logo logo-${logoSize}`} src={logo} alt="Logo" />}
-      <h1>{title}</h1>
+      <h1 style={{ color: titleColor }}>{title}</h1>
     </header>
   )
 }
