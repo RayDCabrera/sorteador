@@ -17,10 +17,10 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 ## Etapa 1: Lógica
 
-- [ ] H03. Como operador, quiero cargar el CSV de participantes, para saber quiénes juegan y con cuántos cupones.
-- [ ] H04. Como operador, quiero cargar el CSV de premios, para sortearlos en su orden.
-- [ ] H05. Como operador, quiero ver las filas con errores y su motivo, para corregirlas antes de sortear.
-- [ ] H06. Como participante, quiero que mi probabilidad dependa de mis cupones y que nadie gane dos veces, para que el sorteo sea justo.
+- [ ] H03. Como operador, quiero cargar el CSV de participantes, para saber quiénes juegan y con cuántos cupones. _(lógica lista, falta la pantalla)_
+- [ ] H04. Como operador, quiero cargar el CSV de premios, para sortearlos en su orden. _(lógica lista, falta la pantalla)_
+- [ ] H05. Como operador, quiero ver las filas con errores y su motivo, para corregirlas antes de sortear. _(lógica lista, falta la pantalla)_
+- [x] H06. Como participante, quiero que mi probabilidad dependa de mis cupones y que nadie gane dos veces, para que el sorteo sea justo.
 
 ## Etapa 2: Una pantalla
 

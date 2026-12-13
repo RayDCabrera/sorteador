@@ -68,7 +68,7 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 
 | Campo   | Regla                           |
 | ------- | ------------------------------- |
-| Número  | Obligatorio, único              |
+| Número  | Obligatorio, único, solo dígitos |
 | Nombre  | Obligatorio                     |
 | Cupones | Obligatorio, entero mayor que 0 |
 
@@ -76,7 +76,7 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 
 | Campo       | Regla              |
 | ----------- | ------------------ |
-| Orden       | Obligatorio, único |
+| Orden       | Obligatorio, entero mayor que 0 y creciente |
 | Descripción | Obligatorio        |
 
 ## 6. Requisitos

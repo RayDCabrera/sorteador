@@ -8,6 +8,7 @@ Ver los requisitos en [specs.md](specs.md).
 | Lenguaje | TypeScript | Detecta errores de tipos antes de ejecutar |
 | Interfaz | React | Muy pedido en ofertas de trabajo; las dos pantallas comparten componentes |
 | Herramienta de build | Vite | |
+| Lectura de CSV | Código propio en `domain/` | El formato es simple y permite informar el número de línea |
 | Tests | Vitest | Se integra con Vite |
 | Revisión de código | Oxlint | Viene con la plantilla de Vite |
 | Sincronización entre pantallas | `BroadcastChannel` | Comunica ventanas del mismo navegador sin servidor |
@@ -24,6 +25,5 @@ Ver [estructura.md](estructura.md).
 
 ## Por definir
 
-- Librería para leer CSV.
 - Librerías para exportar a Excel y PDF.
 - Dónde se guardan el avance del sorteo, el título y el modo en el navegador.
