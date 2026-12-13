@@ -2,7 +2,7 @@
 
 Estado: **borrador**. Las ideas todavía se están armando y todo se puede cambiar.
 
-Ver también: [stack.md](stack.md) (tecnología) y [qa.md](qa.md) (preguntas y respuestas).
+Ver también: [stack.md](stack.md) (tecnología), [pantallas.md](pantallas.md) (boceto), [plan.md](plan.md) (etapas) y [qa.md](qa.md) (preguntas y respuestas).
 
 ## 1. Objetivo
 
@@ -26,7 +26,7 @@ El operador elige el modo al preparar el sorteo.
 | Pantalla     | Muestra                                                                                   | No muestra                             |
 | ------------ | ----------------------------------------------------------------------------------------- | -------------------------------------- |
 | **Operador** | Carga de archivos, errores de validación, botones del sorteo, premio que sigue, descargas |                                        |
-| **Público**  | Animación, premio en juego, ganador y últimos resultados, con letras grandes              | Botones, archivos ni mensajes de error |
+| **Público**  | Animación, premio en juego, ganador y últimos 5 resultados, con letras grandes              | Botones, archivos ni mensajes de error |
 
 En este modo, la pantalla del público muestra un aviso visual cuando el operador hace clic en **Sortear** o **Detener**.
 
@@ -62,6 +62,8 @@ Permite reutilizar la aplicación para cualquier tipo de sorteo.
 
 ## 5. Archivos de entrada
 
+La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripcion`). Se acepta coma o punto y coma como separador, detectado automáticamente.
+
 **Participantes** (CSV)
 
 | Campo   | Regla                           |
@@ -90,7 +92,8 @@ Permite reutilizar la aplicación para cualquier tipo de sorteo.
 - Solo se muestran los botones que corresponden al momento.
 - Un doble clic no puede sortear dos veces.
 - Recargar la página no pierde el avance ni repite premios.
-- Reiniciar pide confirmación.
+- Reiniciar pide confirmación. En el modo de una pantalla está en un menú en la esquina superior derecha.
+- Se muestran los últimos 5 ganadores durante el sorteo.
 - La animación es un tragamonedas y muestra el número completo del ganador, sin importar su largo.
 
 ### Sincronización (modo dos pantallas)

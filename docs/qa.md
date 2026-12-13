@@ -22,3 +22,9 @@ Ninguna por ahora.
    Dos: operador y público.
 8. **¿Qué nombre va a tener la aplicación?**
    Sorteador: sorteos ponderados por cupones, en vivo.
+9. **¿Dónde va Reiniciar en el modo de una pantalla?**
+   En un menú en la esquina superior derecha, con confirmación.
+10. **¿Cuántos últimos ganadores se muestran?**
+    Los últimos 5.
+11. **¿Qué formato tienen los CSV?**
+    Primera fila con encabezados (`numero,nombre,cupones` y `orden,descripcion`), separados por coma o punto y coma, detectado automáticamente.
