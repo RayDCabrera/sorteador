@@ -12,6 +12,7 @@ Ver los requisitos en [specs.md](specs.md).
 | Tests | Vitest | Se integra con Vite |
 | Revisión de código | Oxlint | Viene con la plantilla de Vite |
 | Sincronización entre pantallas | `BroadcastChannel` | Comunica ventanas del mismo navegador sin servidor |
+| Avance del sorteo | `localStorage` | Probado con 25.000 participantes: ocupa unos 2 millones de caracteres |
 | Imágenes personalizadas | IndexedDB | `localStorage` se llena rápido con archivos; las imágenes no salen del navegador |
 | Azar | `crypto.getRandomValues` | Fuente criptográficamente segura |
 | Publicación de la demo | GitHub Pages, con datos de ejemplo | |
@@ -26,4 +27,4 @@ Ver [estructura.md](estructura.md).
 ## Por definir
 
 - Librerías para exportar a Excel y PDF.
-- Dónde se guardan el avance del sorteo, el título y el modo en el navegador.
+- Dónde se guardan el título y el modo en el navegador.

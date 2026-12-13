@@ -9,3 +9,35 @@ body {
   font-family: system-ui, sans-serif;
   text-align: center;
 }
+
+main {
+  padding: 1rem;
+}
+
+.action {
+  margin: 0.5rem;
+  padding: 0.75rem 2rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.action:disabled {
+  cursor: not-allowed;
+}
+
+.winners {
+  margin: 1rem auto;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.winners th,
+.winners td {
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.warning {
+  color: #a40000;
+  font-weight: bold;
+}

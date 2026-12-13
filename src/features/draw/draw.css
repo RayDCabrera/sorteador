@@ -1,0 +1,33 @@
+.menu {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  text-align: right;
+}
+
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.slot {
+  width: 4rem;
+  padding: 1.5rem 0;
+  border: 0.25rem solid #333;
+  border-radius: 0.5rem;
+  font-size: 3rem;
+}
+
+.announcement {
+  min-height: 2.5rem;
+  font-size: 2rem;
+  font-weight: bold;
+}

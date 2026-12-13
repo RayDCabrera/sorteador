@@ -1,0 +1,27 @@
+.setup {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.setup h2,
+.setup > .action {
+  display: block;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.picker {
+  margin-bottom: 1rem;
+}
+
+.hint {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.errors {
+  max-height: 12rem;
+  overflow-y: auto;
+  color: #a40000;
+}

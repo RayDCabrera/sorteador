@@ -17,23 +17,23 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 ## Etapa 1: Lógica
 
-- [ ] H03. Como operador, quiero cargar el CSV de participantes, para saber quiénes juegan y con cuántos cupones. _(lógica lista, falta la pantalla)_
-- [ ] H04. Como operador, quiero cargar el CSV de premios, para sortearlos en su orden. _(lógica lista, falta la pantalla)_
-- [ ] H05. Como operador, quiero ver las filas con errores y su motivo, para corregirlas antes de sortear. _(lógica lista, falta la pantalla)_
+- [x] H03. Como operador, quiero cargar el CSV de participantes, para saber quiénes juegan y con cuántos cupones.
+- [x] H04. Como operador, quiero cargar el CSV de premios, para sortearlos en su orden.
+- [x] H05. Como operador, quiero ver las filas con errores y su motivo, para corregirlas antes de sortear.
 - [x] H06. Como participante, quiero que mi probabilidad dependa de mis cupones y que nadie gane dos veces, para que el sorteo sea justo.
 
 ## Etapa 2: Una pantalla
 
-- [ ] H07. Como operador, quiero revisar el resumen e iniciar el sorteo solo si no hay errores.
-- [ ] H08. Como operador, quiero sortear y detener premio por premio, para mostrar cada ganador.
-- [ ] H09. Como público, quiero ver los botones y los últimos 5 ganadores, para seguir el sorteo.
-- [ ] H10. Como operador, quiero que recargar la página no pierda el avance.
-- [ ] H11. Como operador, quiero reiniciar desde un menú con confirmación, para no borrar todo por error.
+- [x] H07. Como operador, quiero revisar el resumen e iniciar el sorteo solo si no hay errores.
+- [x] H08. Como operador, quiero sortear y detener premio por premio, para mostrar cada ganador.
+- [x] H09. Como público, quiero ver los botones y los últimos 5 ganadores, para seguir el sorteo.
+- [x] H10. Como operador, quiero que recargar la página no pierda el avance.
+- [x] H11. Como operador, quiero reiniciar desde un menú con confirmación, para no borrar todo por error.
 
 ## Etapa 3: Tragamonedas
 
 - [ ] H12. Como público, quiero ver la animación de tragamonedas con el número completo del ganador.
-- [ ] H13. Como operador, quiero que un doble clic no sortee dos veces.
+- [x] H13. Como operador, quiero que un doble clic no sortee dos veces.
 
 ## Etapa 4: Dos pantallas
 
