@@ -18,7 +18,8 @@ export function PublicScreen() {
       {view.phase === 'finished' && (
         <>
           <h2>Sorteo finalizado</h2>
-          <WinnersTable winners={view.winners} />
+          <h3>Últimos ganadores</h3>
+          <WinnersTable winners={view.winners.toReversed()} />
         </>
       )}
       {stage && (

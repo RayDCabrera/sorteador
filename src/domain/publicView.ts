@@ -2,6 +2,7 @@ import type { Winner } from './draw.ts'
 import type { Session } from './session.ts'
 
 export const LAST_WINNERS_SHOWN = 5
+export const FINAL_WINNERS_SHOWN = 10
 
 export interface StageView {
   phase: 'ready' | 'spinning' | 'winner'
@@ -40,6 +41,6 @@ export function toStageView({ phase, draw }: Session & { phase: StageView['phase
 export function toPublicView(session: Session | null): PublicView {
   if (session === null) return { phase: 'waiting' }
   const { phase, draw } = session
-  if (phase === 'finished') return { phase, winners: draw.winners }
+  if (phase === 'finished') return { phase, winners: draw.winners.slice(-FINAL_WINNERS_SHOWN) }
   return toStageView({ phase, draw })
 }

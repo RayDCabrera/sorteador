@@ -50,6 +50,7 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 - [ ] H19. Como operador, quiero descargar los ganadores en Excel y PDF.
 - [ ] H20. Como operador, quiero un acta con fecha, resultados y huella del archivo de participantes.
+- [ ] H23. Como operador, quiero imprimir el listado completo de ganadores con un espacio para firmar.
 
 ## Etapa 7: Publicación
 

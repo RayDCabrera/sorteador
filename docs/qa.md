@@ -28,3 +28,7 @@ Ninguna por ahora.
     Los últimos 5.
 11. **¿Qué formato tienen los CSV?**
     Primera fila con encabezados (`numero,nombre,cupones` y `orden,descripcion`), separados por coma o punto y coma, detectado automáticamente.
+12. **¿Qué ve el público al terminar el sorteo?**
+    Los últimos 10 ganadores.
+13. **¿Qué se hace con los resultados?**
+    Se imprimen para que se firmen, y también se pueden descargar en Excel.

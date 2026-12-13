@@ -94,6 +94,7 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 - Recargar la página no pierde el avance ni repite premios.
 - Reiniciar pide confirmación. En el modo de una pantalla está en un menú en la esquina superior derecha.
 - Se muestran los últimos 5 ganadores durante el sorteo.
+- Al terminar, la pantalla del público muestra los últimos 10. El operador ve la lista completa.
 - La animación es un tragamonedas y muestra el número completo del ganador, sin importar su largo.
 
 ### Sincronización (modo dos pantallas)
@@ -107,6 +108,7 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 
 - Tabla de ganadores en pantalla: orden, número, nombre y premio.
 - Descarga en Excel y PDF.
+- Listado completo para imprimir y firmar, con un espacio de firma por ganador.
 - Acta con fecha, resultados y huella del archivo de participantes.
 
 ### Seguridad y privacidad
