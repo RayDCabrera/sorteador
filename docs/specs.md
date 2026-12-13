@@ -107,9 +107,9 @@ La primera fila lleva los encabezados (`numero,nombre,cupones` y `orden,descripc
 ### Resultados
 
 - Tabla de ganadores en pantalla: orden, número, nombre y premio.
-- Descarga en Excel y PDF.
-- Listado completo para imprimir y firmar, con un espacio de firma por ganador.
-- Acta con fecha, resultados y huella del archivo de participantes.
+- Descarga directa en PDF y en Excel.
+- El PDF, para imprimir y firmar, lleva el título del sorteo, la tabla de ganadores, el inicio, el fin y las líneas de firma del responsable y de un testigo.
+- El Excel incluye además los totales y la huella del archivo de participantes.
 
 ### Seguridad y privacidad
 

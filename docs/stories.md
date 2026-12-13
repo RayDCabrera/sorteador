@@ -43,14 +43,14 @@ Marcar con `[x]` cuando esté hecho y probado. Las etapas son las de [plan.md](p
 
 ## Etapa 5: Personalización
 
-- [ ] H17. Como operador, quiero editar el título, para usar la app en cualquier sorteo.
+- [x] H17. Como operador, quiero editar el título, para usar la app en cualquier sorteo.
 - [ ] H18. Como operador, quiero cambiar o quitar las imágenes de los costados.
 
 ## Etapa 6: Resultados
 
-- [ ] H19. Como operador, quiero descargar los ganadores en Excel y PDF.
-- [ ] H20. Como operador, quiero un acta con fecha, resultados y huella del archivo de participantes.
-- [ ] H23. Como operador, quiero imprimir el listado completo de ganadores con un espacio para firmar.
+- [x] H19. Como operador, quiero descargar los ganadores en Excel y PDF.
+- [x] H20. Como operador, quiero un PDF con título, ganadores, inicio, fin y líneas de firma.
+- [x] H23. Como operador, quiero el acta lista para imprimir y firmar.
 
 ## Etapa 7: Publicación
 

@@ -18,6 +18,20 @@ describe('sesión de sorteo', () => {
     expect(finished.draw.winners).toHaveLength(1)
   })
 
+  test('registra el archivo, los totales y las fechas', () => {
+    const source = { fileName: 'participantes.csv', hash: 'abc' }
+    const start = startSession(participants, prizes, source, () => 'inicio')
+    const end = next(stop(spin(start), first, () => 'fin'))
+
+    expect(end.record).toEqual({
+      ...source,
+      participants: 2,
+      coupons: 2,
+      startedAt: 'inicio',
+      finishedAt: 'fin',
+    })
+  })
+
   test('detener dos veces no sortea dos veces', () => {
     const winner = stop(spin(startSession(participants, prizes)), first)
     expect(stop(winner, first)).toBe(winner)

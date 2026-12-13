@@ -5,7 +5,7 @@ import { usePublicView } from './usePublicView.ts'
 import './public-screen.css'
 
 export function PublicScreen() {
-  const view = usePublicView()
+  const { view, title } = usePublicView()
   const stage = view.phase === 'waiting' || view.phase === 'finished' ? undefined : view
   const { revealing, stopped } = useReveal(stage?.phase, stage?.length ?? 0)
   // Aviso de qué botón se acaba de presionar en la pantalla del operador.
@@ -13,7 +13,7 @@ export function PublicScreen() {
 
   return (
     <main className="public">
-      <h1>Sorteador</h1>
+      <h1>{title}</h1>
       {view.phase === 'waiting' && <p>El sorteo está por comenzar.</p>}
       {view.phase === 'finished' && (
         <>

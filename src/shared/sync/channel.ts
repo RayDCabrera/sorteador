@@ -4,7 +4,7 @@ export const CHANNEL_NAME = 'sorteador.publico'
 export const PUBLIC_HASH = '#publico'
 
 /** `hello` lo manda la pantalla del público al abrirse, para pedir el estado actual. */
-export type Message = { type: 'hello' } | { type: 'view'; view: PublicView }
+export type Message = { type: 'hello' } | { type: 'view'; view: PublicView; title: string }
 
 export function openPublicScreen() {
   // Con nombre fijo, un segundo clic reutiliza la misma ventana.

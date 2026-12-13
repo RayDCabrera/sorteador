@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { loadParticipants, type Participant } from '../../domain/participants.ts'
 import { loadPrizes, type Prize } from '../../domain/prizes.ts'
+import type { Source } from '../../domain/session.ts'
 import { ActionButton } from '../../shared/components/ActionButton.tsx'
 import { FilePicker, type LoadedFile } from './FilePicker.tsx'
 import './setup.css'
 
 interface Props {
-  onStart: (participants: Participant[], prizes: Prize[]) => void
+  onStart: (participants: Participant[], prizes: Prize[], source: Source) => void
 }
 
 const totalCoupons = (participants: Participant[]) => participants.reduce((sum, p) => sum + p.coupons, 0)
@@ -44,7 +45,7 @@ export function SetupScreen({ onStart }: Props) {
         label="Iniciar sorteo"
         disabled={!ready}
         onClick={() => {
-          if (ready) onStart(participants.items, prizes.items)
+          if (ready) onStart(participants.items, prizes.items, { fileName: participants.fileName, hash: participants.hash })
         }}
       />
     </section>

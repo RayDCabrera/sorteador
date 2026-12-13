@@ -5,6 +5,7 @@ import { parseSession } from './savedSession.ts'
 const session = startSession(
   [{ number: '1', name: 'Ana', coupons: 1 }],
   [{ order: 1, description: 'Licuadora' }],
+  { fileName: 'participantes.csv', hash: 'abc' },
 )
 
 describe('parseSession', () => {
