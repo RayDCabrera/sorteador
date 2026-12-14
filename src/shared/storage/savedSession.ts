@@ -12,9 +12,8 @@ export function parseSession(text: string | null): Session | null {
       Array.isArray(draw.remaining) &&
       Array.isArray(draw.prizes) &&
       Array.isArray(draw.winners)
-    if (!valid) return null
-    // Al detener se elige el ganador: si se recargó girando, no se había sorteado nada.
-    return phase === 'spinning' ? { ...session, phase: 'ready' } : session
+    // Girando se conserva: otra pestaña puede estar en eso, y el ganador se elige recién al detener.
+    return valid ? session : null
   } catch {
     return null
   }

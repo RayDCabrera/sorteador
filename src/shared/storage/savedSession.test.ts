@@ -13,8 +13,8 @@ describe('parseSession', () => {
     expect(parseSession(JSON.stringify(session))).toEqual(session)
   })
 
-  test('si se recargó girando, vuelve a estar listo', () => {
-    expect(parseSession(JSON.stringify(spin(session)))).toEqual(session)
+  test('si está girando, sigue girando', () => {
+    expect(parseSession(JSON.stringify(spin(session)))).toEqual(spin(session))
   })
 
   test.each([null, '', '{', '{}', 'null', '{"phase":"otra","draw":{}}'])('ignora %s', (text) => {
