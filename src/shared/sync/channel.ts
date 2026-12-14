@@ -10,6 +10,8 @@ export type Message =
   | { type: 'hello' }
   | { type: 'view'; view: PublicView; branding: Branding }
   | { type: 'images'; images: Pictures }
+  /** Entre pestañas del operador: hay que volver a leer las imágenes guardadas. */
+  | { type: 'images-saved' }
 
 export function openPublicScreen() {
   // Con nombre fijo, un segundo clic reutiliza la misma ventana.
