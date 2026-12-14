@@ -13,9 +13,14 @@
 .menu summary {
   list-style: none;
   cursor: pointer;
+  padding: 0 0.6rem;
   font-size: 1.5rem;
 }
 
+.menu button {
+  background: var(--bg);
+}
+
 .operator {
-  color: #555;
+  color: var(--muted);
 }

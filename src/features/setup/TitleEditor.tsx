@@ -1,4 +1,4 @@
-import { DEFAULT_TITLE, DEFAULT_TITLE_COLOR, MAX_TITLE_LENGTH, type Branding } from '../../shared/branding.ts'
+import { DEFAULT_TITLE, MAX_TITLE_LENGTH, THEME_TEXT, type Branding } from '../../shared/branding.ts'
 
 interface Props {
   branding: Branding
@@ -6,7 +6,7 @@ interface Props {
 }
 
 export function TitleEditor({ branding, onChange }: Props) {
-  const { title, titleColor } = branding
+  const { title, titleColor, theme } = branding
   return (
     <fieldset className="picker">
       <legend>Título</legend>
@@ -21,11 +21,11 @@ export function TitleEditor({ branding, onChange }: Props) {
       />
       <label className="title-color">
         Color del título
-        <input type="color" value={titleColor} onChange={(event) => onChange({ titleColor: event.target.value })} />
+        <input type="color" value={titleColor || THEME_TEXT[theme]} onChange={(event) => onChange({ titleColor: event.target.value })} />
       </label>
-      {titleColor !== DEFAULT_TITLE_COLOR && (
-        <button type="button" onClick={() => onChange({ titleColor: DEFAULT_TITLE_COLOR })}>
-          Volver a negro
+      {titleColor !== '' && (
+        <button type="button" onClick={() => onChange({ titleColor: '' })}>
+          Color por defecto
         </button>
       )}
     </fieldset>

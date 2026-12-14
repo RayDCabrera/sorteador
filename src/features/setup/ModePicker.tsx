@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Mode } from '../../shared/storage/savedMode.ts'
 
 const OPTIONS: { value: Mode; label: string }[] = [
@@ -5,7 +6,14 @@ const OPTIONS: { value: Mode; label: string }[] = [
   { value: 'dual', label: 'Dos pantallas' },
 ]
 
-export function ModePicker({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => void }) {
+interface Props {
+  mode: Mode
+  onChange: (mode: Mode) => void
+  /** Lo que depende del modo elegido, como abrir la pantalla del público. */
+  children?: ReactNode
+}
+
+export function ModePicker({ mode, onChange, children }: Props) {
   return (
     <fieldset className="picker">
       <legend>Modo</legend>
@@ -15,6 +23,7 @@ export function ModePicker({ mode, onChange }: { mode: Mode; onChange: (mode: Mo
           {label}
         </label>
       ))}
+      {children}
     </fieldset>
   )
 }

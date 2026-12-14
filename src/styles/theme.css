@@ -1,0 +1,22 @@
+/* Colores de docs de diseño: azul noche, blanco, dorado y rojo. */
+:root {
+  --navy: #1b1f4a;
+  --white: #ffffff;
+  --gold: #ffc83d;
+  --bg: var(--white);
+  --text: var(--navy);
+  --danger: #d7263d;
+  --line: color-mix(in srgb, var(--text) 18%, transparent);
+  --soft: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --muted: color-mix(in srgb, var(--text) 72%, var(--bg));
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: var(--navy);
+  --text: var(--white);
+  --danger: #ff8a97;
+  color-scheme: dark;
+}

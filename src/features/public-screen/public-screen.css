@@ -1,6 +1,6 @@
 /* Todo está en rem: agrandando la raíz, las letras crecen con el proyector. */
 :root:has(.public) {
-  font-size: clamp(14px, min(1.6vw, 2.5vh), 36px);
+  font-size: clamp(14px, min(1.6vw, 2.4vh), 36px);
 }
 
 /* En el proyector el logo depende del alto de la ventana, para no empujar el resto. */
@@ -16,30 +16,45 @@
   height: 13vh;
 }
 
+/* Se compacta para que el ganador y los últimos 5 entren sin desplazarse. */
 .public h1 {
-  font-size: 1.6rem;
+  margin: 0.2rem 0;
+  font-size: 1.9rem;
 }
 
-/* Se compacta para que el ganador y los últimos 5 entren sin desplazarse. */
-.public h1,
-.public h2,
-.public h3,
-.public .announcement {
-  margin: 0.4rem 0;
+.public .prize,
+.public h2 {
+  margin: 0.2rem 0;
 }
 
 .public .slots {
-  margin: 0.6rem 0;
+  margin: 0.4rem 0;
+  padding-block: 1.1rem;
+}
+
+.public .reel {
+  --reel-height: 5.4rem;
+}
+
+.public .announcement {
+  min-height: 4.1rem;
+  font-size: 3.4rem;
+}
+
+.public .recent h3 {
+  margin: 0;
+  font-size: 1.35rem;
 }
 
 .public .winners {
   margin-block: 0;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .public .winners th,
 .public .winners td {
-  padding-block: 0.15rem;
+  padding-block: 0.05rem;
 }
 
 .pressed-area {
@@ -49,19 +64,24 @@
 
 .pressed {
   display: inline-block;
-  padding: 0.6rem 2rem;
-  border: 0.2rem solid #333;
-  border-radius: 0.5rem;
-  background: #ffd54a;
-  font-size: 1.5rem;
-  font-weight: bold;
-  text-transform: uppercase;
+  padding: 0.4rem 2.5rem;
+  border-radius: 0.6rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
   animation: press 0.6s ease-out;
 }
 
 @keyframes press {
   30% {
     transform: scale(0.85);
-    background: #e0a800;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressed {
+    animation: none;
   }
 }

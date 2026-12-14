@@ -1,19 +1,56 @@
+.prize {
+  margin: 0.75rem 0 0;
+  font-size: 2.4rem;
+}
+
+/* El mueble del tragamonedas: la única pieza protagonista. */
 .slots {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   justify-content: center;
-  gap: 0.5rem;
-  margin: 1.5rem 0;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 1.4rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--gold);
+}
+
+/* Bombillas de marquesina. */
+.slots::before {
+  content: '';
+  position: absolute;
+  inset: 0.3rem;
+  border: 0.45rem dotted var(--white);
+  border-radius: 1.2rem;
+  pointer-events: none;
 }
 
 .reel {
   --reel-height: 6rem;
+  position: relative;
   width: 4rem;
   height: var(--reel-height);
   overflow: hidden;
-  border: 0.25rem solid #333;
-  border-radius: 0.5rem;
+  border: 0.2rem solid var(--navy);
+  border-radius: 0.6rem;
   box-sizing: content-box;
-  font-size: 3rem;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 4.6rem;
+  font-weight: 800;
+}
+
+/* Sombra arriba y abajo para que se vea como un cilindro. */
+.reel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--navy) 30%, transparent),
+    transparent 28% 72%,
+    color-mix(in srgb, var(--navy) 30%, transparent)
+  );
 }
 
 .reel-strip {
@@ -29,6 +66,34 @@
 
 .reel-landed {
   animation: reel-land 0.3s ease-out;
+}
+
+.announcement {
+  min-height: 4.2rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.winner-name {
+  display: inline-block;
+  animation: winner-in 0.45s ease-out;
+}
+
+.recent h3 {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.recent .winners {
+  margin-top: 0.25rem;
+}
+
+/* El recién sorteado queda primero. */
+.recent .winners tbody tr:first-child td {
+  font-weight: 700;
 }
 
 @keyframes reel-roll {
@@ -52,15 +117,21 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reel-strip,
-  .reel-landed {
-    animation: none;
+@keyframes winner-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
-.announcement {
-  min-height: 2.5rem;
-  font-size: 2rem;
-  font-weight: bold;
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip,
+  .reel-landed,
+  .winner-name {
+    animation: none;
+  }
 }

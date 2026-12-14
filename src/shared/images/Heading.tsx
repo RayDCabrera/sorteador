@@ -7,7 +7,7 @@ export function Heading({ logo, branding }: { logo: string | null; branding: Bra
   return (
     <header>
       {logo && <img className={`logo logo-${logoSize}`} src={logo} alt="Logo" />}
-      <h1 style={{ color: titleColor }}>{title}</h1>
+      <h1 style={{ color: titleColor || undefined }}>{title}</h1>
     </header>
   )
 }

@@ -22,7 +22,7 @@ export function Stage({ view, images, revealing, stopped, children }: Props) {
 
   return (
     <>
-      <h2>
+      <h2 className="prize">
         Premio {position} de {total}: {prize}
       </h2>
 
@@ -31,7 +31,7 @@ export function Stage({ view, images, revealing, stopped, children }: Props) {
       </Flanked>
 
       <p className="announcement" aria-live="polite">
-        {winner && !revealing && `Ganador: ${winner.name}`}
+        {winner && !revealing && <span className="winner-name">Ganador: {winner.name}</span>}
         {phase === 'spinning' && 'Sorteando…'}
         {revealing && 'Deteniendo…'}
       </p>
@@ -39,10 +39,10 @@ export function Stage({ view, images, revealing, stopped, children }: Props) {
       {children}
 
       {rows.length > 0 && (
-        <>
+        <div className="recent">
           <h3>Últimos ganadores</h3>
           <WinnersTable winners={rows} />
-        </>
+        </div>
       )}
     </>
   )

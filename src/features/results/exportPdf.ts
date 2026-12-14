@@ -1,6 +1,6 @@
 import { REPORT_COLUMNS, reportPeriod, reportRows } from '../../domain/report.ts'
 import type { Session } from '../../domain/session.ts'
-import type { Branding } from '../../shared/branding.ts'
+import { printableColor, type Branding } from '../../shared/branding.ts'
 import { LOGO_SIZES } from '../../shared/images/logoSize.ts'
 
 const MARGIN = 15
@@ -33,7 +33,7 @@ export async function downloadPdf({ draw, record }: Session, { title, titleColor
 
   pdf.setFont('helvetica', 'bold').setFontSize(18)
   const titleLines: string[] = pdf.splitTextToSize(title, width - MARGIN * 2)
-  pdf.setTextColor(titleColor).text(titleLines, width / 2, top + 5, { align: 'center' })
+  pdf.setTextColor(printableColor(titleColor)).text(titleLines, width / 2, top + 5, { align: 'center' })
   pdf.setTextColor(0)
 
   let end = 0

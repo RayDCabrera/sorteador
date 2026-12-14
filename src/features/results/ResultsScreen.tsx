@@ -46,7 +46,7 @@ export function ResultsScreen({ session, branding, logo, onReset }: Props) {
 
       <button
         type="button"
-        className="action"
+        className="action secondary"
         onClick={() => {
           const question = '¿Reiniciar el sorteo? Se borran todos los ganadores. Antes descargá el listado.'
           if (window.confirm(question)) onReset()

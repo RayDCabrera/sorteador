@@ -1,29 +1,51 @@
-.setup,
-fieldset.picker {
-  max-width: 40rem;
+.preparation {
+  max-width: 68rem;
   margin-inline: auto;
+}
+
+.preparation h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+/* En pantallas anchas va en dos columnas, para no tener que desplazarse. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  align-items: start;
+  gap: 0 1.25rem;
   text-align: left;
 }
 
 .setup > .action {
   display: block;
   margin-inline: auto;
-  text-align: center;
 }
 
 .picker {
-  margin-bottom: 1rem;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
 }
 
-.hint {
-  color: #555;
-  font-size: 0.9rem;
+.picker legend {
+  padding-inline: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
 }
 
-.errors {
-  max-height: 12rem;
-  overflow-y: auto;
-  color: #a40000;
+.picker input[type='radio'] {
+  accent-color: var(--text);
+  margin-right: 0.4rem;
+}
+
+.picker select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.25rem;
 }
 
 .mode {
@@ -32,41 +54,108 @@ fieldset.picker {
 
 .title-input {
   width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--bg);
   font-size: 1.1rem;
-  padding: 0.4rem;
-}
-
-.image-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block: 0.5rem;
-}
-
-.thumbnail {
-  width: 4.5rem;
-  text-align: center;
-  font-size: 0.8rem;
-}
-
-.thumbnail img {
-  max-width: 100%;
-  max-height: 3.5rem;
-}
-
-.image-row label {
-  display: grid;
-  gap: 0.25rem;
 }
 
 .title-color {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0.75rem 0.75rem 0 0;
+  margin: 0.5rem 0.75rem 0 0;
+}
+
+.image-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.3rem;
+}
+
+.thumbnail {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.thumbnail img {
+  max-width: 100%;
+  max-height: 2.75rem;
+}
+
+.image-row label {
+  display: grid;
+  font-size: 0.9rem;
+}
+
+.image-row input {
+  width: 100%;
+}
+
+/* Modo y tema van lado a lado. */
+.choices {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.choices > :first-child {
+  flex: 1;
+}
+
+.picker .mode {
+  margin-right: 1rem;
+}
+
+.choices p {
+  margin: 0.4rem 0 0;
+}
+
+.picker p {
+  margin: 0.25rem 0;
 }
 
 .examples {
+  margin: 0 0 0.6rem;
   text-align: center;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.errors {
+  max-height: 6rem;
+  margin: 0.25rem 0;
+  overflow-y: auto;
+  color: var(--danger);
+}
+
+/* Al preparar, un logo grande no debe empujar los controles hacia abajo. */
+main:has(.preparation) .logo {
+  max-height: 3.5rem;
+}
+
+main:has(.preparation) h1 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+main:has(.preparation) {
+  padding-block: 0.5rem;
+}
+
+.preparation input::file-selector-button,
+.preparation button:not(.action) {
+  padding-block: 0.2rem;
+}
+
+.preparation .action {
+  margin-block: 0.25rem;
+  padding-block: 0.4rem;
 }

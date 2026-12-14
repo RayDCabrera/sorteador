@@ -4,12 +4,14 @@ import { useImageUrls } from '../../shared/images/useImageUrls.ts'
 import { WinnersTable } from '../../shared/components/WinnersTable.tsx'
 import { Stage } from '../../shared/stage/Stage.tsx'
 import { useReveal } from '../../shared/stage/useReveal.ts'
+import { useTheme } from '../../shared/useTheme.ts'
 import { usePublicView } from './usePublicView.ts'
 import './public-screen.css'
 
 export function PublicScreen() {
   const { view, branding, images } = usePublicView()
   const urls = useImageUrls(images)
+  useTheme(branding.theme)
   const stage = view.phase === 'waiting' || view.phase === 'finished' ? undefined : view
   const { revealing, stopped } = useReveal(stage?.phase, stage?.length ?? 0)
   // Aviso de qué botón se acaba de presionar en la pantalla del operador.

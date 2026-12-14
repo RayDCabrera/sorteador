@@ -48,3 +48,10 @@
 .logo-large {
   height: 9rem;
 }
+
+/* En oscuro, una base clara para que un logo con fondo blanco no quede suelto. */
+:root[data-theme='dark'] .logo {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.6rem;
+  background: var(--white);
+}

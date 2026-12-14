@@ -5,12 +5,14 @@ import { DrawScreen } from '../features/draw/DrawScreen.tsx'
 import { ResultsScreen } from '../features/results/ResultsScreen.tsx'
 import { ImagePicker } from '../features/setup/ImagePicker.tsx'
 import { ModePicker } from '../features/setup/ModePicker.tsx'
+import { ThemePicker } from '../features/setup/ThemePicker.tsx'
 import { TitleEditor } from '../features/setup/TitleEditor.tsx'
 import { SetupScreen } from '../features/setup/SetupScreen.tsx'
 import { Heading } from '../shared/images/Heading.tsx'
 import { useImageUrls } from '../shared/images/useImageUrls.ts'
 import { PublicScreenButton } from '../shared/components/PublicScreenButton.tsx'
 import { loadMode, saveMode, type Mode } from '../shared/storage/savedMode.ts'
+import { useTheme } from '../shared/useTheme.ts'
 import { usePublishView } from './usePublishView.ts'
 import { useSession } from './useSession.ts'
 import { Footer } from './Footer.tsx'
@@ -23,6 +25,7 @@ export function App() {
   const sides = usePictures()
   const imageUrls = useImageUrls(sides.images)
   const branding = useBranding()
+  useTheme(branding.shown.theme)
   usePublishView(useMemo(() => toPublicView(session), [session]), branding.shown)
 
   const step = (change: (session: Session) => Session) => () => update((s) => s && change(s))
@@ -48,28 +51,39 @@ export function App() {
           </p>
         )}
 
-        {session === null && (
-          <>
-            <h2>Preparar sorteo</h2>
-            <ModePicker mode={mode} onChange={changeMode} />
-            <TitleEditor branding={branding.chosen} onChange={branding.change} />
-            <ImagePicker
-              images={sides.images}
-              urls={imageUrls}
-              disabled={!sides.loaded}
-              logoSize={branding.chosen.logoSize}
-              onChange={sides.change}
-              onLogoSizeChange={(logoSize) => branding.change({ logoSize })}
-            />
-          </>
-        )}
-        {mode === 'dual' && <PublicScreenButton />}
+        {mode === 'dual' && session !== null && <PublicScreenButton />}
         {mode === 'dual' && session && session.phase !== 'finished' && (
           <p className="operator">Operador · Quedan {session.draw.remaining.length} participantes</p>
         )}
 
         {session === null ? (
-          <SetupScreen onStart={(participants, prizes, source) => update(() => startSession(participants, prizes, source))} />
+          <div className="preparation">
+            <h2>Preparar sorteo</h2>
+            <div className="columns">
+              <div>
+                <TitleEditor branding={branding.chosen} onChange={branding.change} />
+                <ImagePicker
+                  images={sides.images}
+                  urls={imageUrls}
+                  disabled={!sides.loaded}
+                  logoSize={branding.chosen.logoSize}
+                  onChange={sides.change}
+                  onLogoSizeChange={(logoSize) => branding.change({ logoSize })}
+                />
+              </div>
+              <div>
+                <div className="choices">
+                  <ModePicker mode={mode} onChange={changeMode}>
+                    {mode === 'dual' && <PublicScreenButton />}
+                  </ModePicker>
+                  <ThemePicker theme={branding.chosen.theme} onChange={(theme) => branding.change({ theme })} />
+                </div>
+                <SetupScreen
+                  onStart={(participants, prizes, source) => update(() => startSession(participants, prizes, source))}
+                />
+              </div>
+            </div>
+          </div>
         ) : session.phase === 'finished' ? (
           <ResultsScreen
             session={session}

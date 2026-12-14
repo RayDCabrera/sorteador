@@ -13,7 +13,7 @@ Funciona por completo en el navegador, sin servidor. Los archivos que se cargan 
 - **Carga los participantes y los premios desde CSV**, e indica qué líneas tienen errores y por qué. No deja empezar hasta que estén corregidos.
 - **Sortea premio por premio** con una animación de tragamonedas. Nadie gana dos veces.
 - **Una o dos pantallas:** el operador puede manejar el sorteo desde su computadora mientras el público lo ve en un proyector, sin botones.
-- **Se personaliza** con título, color, logo e imágenes a los costados.
+- **Se personaliza** con tema claro u oscuro, título, color, logo e imágenes a los costados.
 - **No pierde el avance** si se recarga o se cierra la página.
 - **Descarga los resultados** en PDF, con líneas de firma, y en Excel.
 

@@ -1,28 +1,40 @@
-import { DEFAULT_TITLE_COLOR, isColor, type Branding } from '../branding.ts'
+import { DEFAULT_THEME, isColor, isTheme, type Branding } from '../branding.ts'
 import { DEFAULT_LOGO_SIZE, isLogoSize } from '../images/logoSize.ts'
 
 const KEYS: Record<keyof Branding, string> = {
   title: 'sorteador.title',
-  titleColor: 'sorteador.titleColor',
+  titleColor: 'sorteador.titleColor.v2',
   logoSize: 'sorteador.logoSize',
+  theme: 'sorteador.theme',
 }
 
-function read(key: keyof Branding): string | null {
+/** Antes el negro era el color por defecto y se guardaba igual que uno elegido. */
+const OLD_COLOR_KEY = 'sorteador.titleColor'
+
+function read(key: string): string | null {
   try {
-    return localStorage.getItem(KEYS[key])
+    return localStorage.getItem(key)
   } catch {
     return null
   }
 }
 
+function loadColor(): string {
+  const saved = read(KEYS.titleColor)
+  if (saved !== null) return isColor(saved) ? saved : ''
+  const old = read(OLD_COLOR_KEY)
+  return isColor(old) && old !== '#000000' ? old : ''
+}
+
 /** El título se devuelve como se escribió; vacío significa el título por defecto. */
 export function loadBranding(): Branding {
-  const color = read('titleColor')
-  const size = read('logoSize')
+  const size = read(KEYS.logoSize)
+  const theme = read(KEYS.theme)
   return {
-    title: read('title') ?? '',
-    titleColor: isColor(color) ? color : DEFAULT_TITLE_COLOR,
+    title: read(KEYS.title) ?? '',
+    titleColor: loadColor(),
     logoSize: isLogoSize(size) ? size : DEFAULT_LOGO_SIZE,
+    theme: isTheme(theme) ? theme : DEFAULT_THEME,
   }
 }
 

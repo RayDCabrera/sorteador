@@ -6,7 +6,10 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.45;
   text-align: center;
 }
 
@@ -14,15 +17,91 @@ main {
   padding: 1rem;
 }
 
-.action {
-  margin: 0.5rem;
-  padding: 0.75rem 2rem;
-  font-size: 1.25rem;
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: 2.6rem;
+}
+
+h2 {
+  font-size: 1.9rem;
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+input::file-selector-button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
+  border-radius: 0.4rem;
+  background: transparent;
   cursor: pointer;
 }
 
+input::file-selector-button {
+  margin-right: 0.75rem;
+  color: var(--text);
+  font: inherit;
+}
+
+button:hover:not(:disabled),
+input::file-selector-button:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Botón principal de cada momento. */
+.action {
+  margin: 0.5rem;
+  min-width: 12rem;
+  padding: 0.6rem 2rem;
+  border: 2px solid var(--gold);
+  border-radius: 0.6rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.action:hover:not(:disabled) {
+  border-color: var(--text);
+  background: var(--gold);
+}
+
 .action:disabled {
+  border-color: var(--line);
+  background: var(--soft);
+  color: var(--muted);
   cursor: not-allowed;
+}
+
+.action.secondary {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
 }
 
 .winners {
@@ -31,19 +110,24 @@ main {
   text-align: left;
 }
 
+.winners th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .winners th,
 .winners td {
   padding: 0.4rem 1rem;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--line);
 }
 
 .warning {
-  color: #a40000;
-  font-weight: bold;
+  color: var(--danger);
+  font-weight: 700;
 }
 
 .credit {
-  padding: 1.5rem 1rem 0.75rem;
-  color: #666;
+  padding: 0 1rem 0.5rem;
+  color: var(--muted);
   font-size: 0.85rem;
 }
