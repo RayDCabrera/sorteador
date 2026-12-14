@@ -2,7 +2,7 @@
 
 Sorteos ponderados por cupones, en vivo: cada participante tiene una cantidad de cupones y, con más cupones, más probabilidad de ganar.
 
-**[Probar la demo](https://rdc-sorteador.vercel.app)**: tocá "Probar con datos de ejemplo" y luego "Iniciar sorteo".
+**[Usar la app](https://rdc-sorteador.vercel.app)**: tocá "Probar con datos de ejemplo" y luego "Iniciar sorteo".
 
 Funciona por completo en el navegador, sin servidor. Los archivos que se cargan no salen de la computadora.
 
@@ -19,7 +19,7 @@ Funciona por completo en el navegador, sin servidor. Los archivos que se cargan 
 
 ## Probarlo
 
-Se necesita [Node.js](https://nodejs.org) 20.19 o superior (en la versión 22, 22.12 o superior).
+Se necesita [Node.js](https://nodejs.org) 22.12 o superior.
 
 ```bash
 npm install
