@@ -6,6 +6,7 @@ const KEYS: Record<keyof Branding, string> = {
   titleColor: 'sorteador.titleColor.v2',
   logoSize: 'sorteador.logoSize',
   theme: 'sorteador.theme',
+  slotColor: 'sorteador.slotColor',
 }
 
 /** Antes el negro era el color por defecto y se guardaba igual que uno elegido. */
@@ -30,11 +31,13 @@ function loadColor(): string {
 export function loadBranding(): Branding {
   const size = read(KEYS.logoSize)
   const theme = read(KEYS.theme)
+  const slotColor = read(KEYS.slotColor)
   return {
     title: read(KEYS.title) ?? '',
     titleColor: loadColor(),
     logoSize: isLogoSize(size) ? size : DEFAULT_LOGO_SIZE,
     theme: isTheme(theme) ? theme : DEFAULT_THEME,
+    slotColor: isColor(slotColor) ? slotColor : '',
   }
 }
 

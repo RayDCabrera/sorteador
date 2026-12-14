@@ -25,7 +25,7 @@ export function App() {
   const sides = usePictures()
   const imageUrls = useImageUrls(sides.images)
   const branding = useBranding()
-  useTheme(branding.shown.theme)
+  useTheme(branding.shown)
   usePublishView(useMemo(() => toPublicView(session), [session]), branding.shown)
 
   const step = (change: (session: Session) => Session) => () => update((s) => s && change(s))

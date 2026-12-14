@@ -8,7 +8,7 @@ import { CHANNEL_NAME, type Message } from '../../shared/sync/channel.ts'
 export function usePublicView() {
   const [state, setState] = useState<{ view: PublicView; branding: Branding }>({
     view: { phase: 'waiting' },
-    branding: { title: DEFAULT_TITLE, titleColor: '', logoSize: DEFAULT_LOGO_SIZE, theme: DEFAULT_THEME },
+    branding: { title: DEFAULT_TITLE, titleColor: '', logoSize: DEFAULT_LOGO_SIZE, theme: DEFAULT_THEME, slotColor: '' },
   })
   const [images, setImages] = useState<Pictures>(DEFAULT_PICTURES)
 
