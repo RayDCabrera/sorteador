@@ -2,6 +2,8 @@
 
 Sorteos ponderados por cupones, en vivo: cada participante tiene una cantidad de cupones y, con más cupones, más probabilidad de ganar.
 
+**[Probar la demo](https://rdc-sorteador.vercel.app)**: tocá "Probar con datos de ejemplo" y luego "Iniciar sorteo".
+
 Funciona por completo en el navegador, sin servidor. Los archivos que se cargan no salen de la computadora.
 
 ![Pantalla del público con el ganador y los últimos resultados](capturas/publico.png)
