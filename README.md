@@ -32,7 +32,7 @@ Abrir la dirección que aparece, tocar **Probar con datos de ejemplo** y luego *
 
 ## Formato de los archivos
 
-La primera fila lleva los encabezados. Se acepta coma o punto y coma, así que sirven los CSV que guarda Excel, también con tildes y ñ.
+La primera fila lleva los encabezados, con o sin tildes y mayúsculas. Se acepta coma o punto y coma y se ignoran las columnas vacías, así que sirven los CSV que guarda Excel, también con tildes y ñ.
 
 Participantes:
 
@@ -96,7 +96,7 @@ npm run build   # versión para publicar, en dist/
 ## Limitaciones
 
 - Las dos pantallas tienen que estar en la misma computadora y el mismo navegador.
-- Se probó en Chromium.
+- Se probó en Chromium y Firefox.
 - No es un sistema certificado: quien maneja la computadora tiene control sobre lo que se guarda en ella.
 
 ## Autor

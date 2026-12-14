@@ -15,7 +15,13 @@ export interface TableRecord<Column extends string> {
   fields: { [K in Column]: string }
 }
 
-/** Lee un CSV que debe tener exactamente las columnas indicadas, en cualquier orden. */
+/** "Descripción" y "descripcion" son el mismo encabezado. */
+const headerName = (name: string) => name.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
+/**
+ * Lee un CSV que debe tener exactamente las columnas indicadas, en cualquier orden.
+ * Ignora las columnas vacías que puede agregar Excel.
+ */
 export function readTable<Column extends string>(
   text: string,
   columns: readonly Column[],
@@ -26,8 +32,9 @@ export function readTable<Column extends string>(
   }
 
   const [header, ...body] = rows
-  const names = header?.values.map((name) => name.toLowerCase()) ?? []
-  const validHeader = names.length === columns.length && columns.every((column) => names.includes(column))
+  const names = header?.values.map(headerName) ?? []
+  const named = names.flatMap((name, i) => (name === '' ? [] : [i]))
+  const validHeader = named.length === columns.length && columns.every((column) => names.includes(column))
   if (!validHeader) {
     const message = `La primera fila debe tener estos encabezados: ${columns.join(', ')}`
     return { records: [], errors: [{ line: header?.line ?? 1, message }] }
@@ -39,11 +46,13 @@ export function readTable<Column extends string>(
   const records: TableRecord<Column>[] = []
   const errors: RowError[] = []
   for (const { line, values } of body) {
-    if (values.length !== columns.length) {
+    const missing = named.some((i) => i >= values.length)
+    const extra = values.some((value, i) => value !== '' && !names[i])
+    if (missing || extra) {
       errors.push({ line, message: `Se esperaban ${columns.length} columnas y hay ${values.length}` })
       continue
     }
-    const fields = Object.fromEntries(names.map((name, i) => [name, values[i]])) as TableRecord<Column>['fields']
+    const fields = Object.fromEntries(named.map((i) => [names[i], values[i]])) as TableRecord<Column>['fields']
     records.push({ line, fields })
   }
   return { records, errors }
