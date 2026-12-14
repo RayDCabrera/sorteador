@@ -46,8 +46,7 @@ select {
   color: inherit;
 }
 
-button,
-input::file-selector-button {
+button {
   padding: 0.35rem 0.9rem;
   border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
   border-radius: 0.4rem;
@@ -55,14 +54,7 @@ input::file-selector-button {
   cursor: pointer;
 }
 
-input::file-selector-button {
-  margin-right: 0.75rem;
-  color: var(--text);
-  font: inherit;
-}
-
-button:hover:not(:disabled),
-input::file-selector-button:hover {
+button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--text) 10%, transparent);
 }
 

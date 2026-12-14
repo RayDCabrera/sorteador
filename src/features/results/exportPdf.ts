@@ -62,6 +62,13 @@ export async function downloadPdf({ draw, record }: Session, { title, titleColor
     pdf.text(`${label}: ${value}`, MARGIN, end + 8 + index * 6)
   })
 
+  // La huella permite comprobar la lista contra el acta firmada, sin competir con el resto.
+  if (record?.hash) {
+    pdf.setFontSize(7).setTextColor(120)
+    pdf.text(`SHA-256 de la lista de participantes: ${record.hash}`, MARGIN, end + 20)
+    pdf.setFontSize(10).setTextColor(0)
+  }
+
   const lineY = end + CLOSING_HEIGHT - 5
   const lineWidth = 70
   for (const [label, x] of [

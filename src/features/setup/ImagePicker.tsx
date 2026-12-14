@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { LOGO_SIZES, type LogoSize } from '../../shared/images/logoSize.ts'
 import { DEFAULT_PICTURES, imageProblem, type Picture, type Pictures, type Slot } from '../../shared/images/pictures.ts'
 import type { ImageUrls } from '../../shared/images/useImageUrls.ts'
+import { FileButton } from './FileButton.tsx'
+import { fileDrop } from './fileDrop.ts'
 
 const SLOTS: { slot: Slot; label: string }[] = [
   { slot: 'logo', label: 'Logo (arriba del título)' },
@@ -21,10 +23,7 @@ interface Props {
 export function ImagePicker({ images, urls, disabled, logoSize, onChange, onLogoSizeChange }: Props) {
   const [problem, setProblem] = useState<string | null>(null)
 
-  function choose(slot: Slot, input: HTMLInputElement) {
-    const file = input.files?.[0]
-    if (!file) return
-    input.value = ''
+  function choose(slot: Slot, file: File) {
     const rejected = imageProblem(file)
     setProblem(rejected)
     if (!rejected) onChange(slot, file)
@@ -33,15 +32,21 @@ export function ImagePicker({ images, urls, disabled, logoSize, onChange, onLogo
   return (
     <fieldset className="picker" disabled={disabled}>
       <legend>Imágenes (PNG o JPG)</legend>
+      <p className="hint">Se pueden arrastrar hasta cada fila.</p>
       {SLOTS.map(({ slot, label }) => (
-        <div key={slot} className="image-row">
+        <div key={slot} className="image-row" {...(!disabled && fileDrop((file) => choose(slot, file)))}>
           <span className="thumbnail">
             {urls[slot] ? <img src={urls[slot]} alt={`Vista previa: ${label}`} /> : 'Sin imagen'}
           </span>
-          <label>
-            {label}
-            <input type="file" accept="image/png,image/jpeg" onChange={(event) => choose(slot, event.target)} />
-          </label>
+          <div className="image-field">
+            <span>{label}</span>
+            <FileButton
+              text="Elegir imagen"
+              label={label}
+              accept="image/png,image/jpeg"
+              onFile={(file) => choose(slot, file)}
+            />
+          </div>
           {images[slot] !== 'none' && (
             <button type="button" onClick={() => onChange(slot, 'none')}>
               Quitar

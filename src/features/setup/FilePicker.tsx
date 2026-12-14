@@ -1,4 +1,6 @@
 import type { LoadResult } from '../../domain/table.ts'
+import { FileButton } from './FileButton.tsx'
+import { fileDrop } from './fileDrop.ts'
 import { loadFile, type LoadedFile } from './loadFile.ts'
 
 const MAX_ERRORS_SHOWN = 50
@@ -13,11 +15,7 @@ interface Props<T> {
 }
 
 export function FilePicker<T>({ label, example, summary, load, file, onLoad }: Props<T>) {
-  async function read(input: HTMLInputElement) {
-    const selected = input.files?.[0]
-    if (!selected) return
-    // Permite volver a elegir el mismo archivo después de corregirlo.
-    input.value = ''
+  async function read(selected: File) {
     onLoad(null)
     try {
       onLoad(await loadFile(selected.name, await selected.arrayBuffer(), load))
@@ -27,9 +25,10 @@ export function FilePicker<T>({ label, example, summary, load, file, onLoad }: P
   }
 
   return (
-    <fieldset className="picker">
+    <fieldset className="picker" {...fileDrop((dropped) => void read(dropped))}>
       <legend>{label}</legend>
-      <input type="file" accept=".csv,text/csv" aria-label={label} onChange={(event) => void read(event.target)} />
+      <FileButton text="Elegir CSV" label={label} accept=".csv,text/csv" onFile={(selected) => void read(selected)} />
+      <span className="drop-hint">o arrastralo acá</span>
       <p className="hint">
         Columnas: <code>{example}</code>
       </p>

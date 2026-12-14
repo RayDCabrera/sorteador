@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { loadParticipants, type Participant } from '../../domain/participants.ts'
 import { loadPrizes, type Prize } from '../../domain/prizes.ts'
 import type { Source } from '../../domain/session.ts'
@@ -20,6 +20,19 @@ export function SetupScreen({ onStart }: Props) {
 
   const ready = participants?.errors.length === 0 && prizes?.errors.length === 0
   const extraPrizes = ready ? prizes.items.length - participants.items.length : 0
+
+  // Si un archivo se suelta fuera de su lugar, el navegador lo abriría y se perdería lo cargado.
+  useEffect(() => {
+    const ignore = (event: DragEvent) => {
+      if (event.dataTransfer?.types.includes('Files')) event.preventDefault()
+    }
+    window.addEventListener('dragover', ignore)
+    window.addEventListener('drop', ignore)
+    return () => {
+      window.removeEventListener('dragover', ignore)
+      window.removeEventListener('drop', ignore)
+    }
+  }, [])
 
   async function fillExamples() {
     const examples = await loadExamples()

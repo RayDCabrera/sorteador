@@ -95,13 +95,57 @@
   max-height: 2.75rem;
 }
 
-.image-row label {
-  display: grid;
+.picker.dragging,
+.image-row.dragging {
+  outline: 2px dashed var(--text);
+  outline-offset: 2px;
+}
+
+.drop-hint {
+  margin-left: 0.6rem;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
-.image-row input {
-  width: 100%;
+.image-field {
+  display: grid;
+  justify-items: start;
+  font-size: 0.9rem;
+}
+
+/* El input sigue ahí, invisible, para poder llegar con el teclado. */
+.file-button {
+  position: relative;
+  display: inline-block;
+}
+
+.file-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.file-button span {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.file-button input:enabled + span:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.file-button input:focus-visible + span {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.file-button input:disabled + span {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Modo y tema van lado a lado. */
@@ -158,7 +202,6 @@ main:has(.preparation) {
   padding-block: 0.5rem;
 }
 
-.preparation input::file-selector-button,
 .preparation button:not(.action) {
   padding-block: 0.2rem;
 }

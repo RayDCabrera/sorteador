@@ -68,7 +68,7 @@ En la carpeta [`ejemplos/`](ejemplos) hay archivos listos con datos inventados.
 - **Cada cupón tiene la misma probabilidad.** El azar sale de `crypto.getRandomValues` y se descartan los valores que favorecerían a unos cupones sobre otros.
 - **El ganador se elige al tocar "Detener"** y se guarda en ese instante. La animación solo lo revela.
 - **Un doble clic no sortea dos veces.**
-- **El Excel incluye la huella SHA-256** del archivo de participantes, para comprobar después que la lista no cambió.
+- **El PDF y el Excel incluyen la huella SHA-256** del archivo de participantes, para comprobar después que la lista no cambió.
 
 ![PDF con los ganadores](capturas/acta.png)
 
